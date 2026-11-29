@@ -194,7 +194,7 @@
         "interval": 900
     },
     "custom/snip": {
-        "format": "󰍹",
+        "format": "󰄀",
         "tooltip-format": "Take screenshot",
         "on-click": "$HOME/.config/hypr/snipping-tool/snipping_tool.py snip"
     },

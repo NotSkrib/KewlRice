@@ -67,6 +67,8 @@ make -C ~/.config/hypr/window-grab install || echo "window-grab plugin build fai
 
 chmod +x ~/.config/hypr/launcher.sh ~/.config/hypr/terminal-key-repeat.sh
 chmod +x ~/.config/hypr/theme-switch/theme_switch.py ~/.config/hypr/lock/*.sh
+# Some files hardcode the upstream author's home folder (Waybar icon paths among them).
+grep -rIl "/home/jules" ~/.config/hypr ~/.config/waybar ~/.config/kewlrice | xargs -r sed -i "s|/home/jules|$HOME|g"
 ~/.config/hypr/theme-switch/theme-switch default
 
 git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/WhiteSur-icon-theme
