@@ -790,3 +790,10 @@ hl.window_rule({
 
     no_screen_share = true,
 })
+
+hl.window_rule({
+    name  = "kewl-sysmon",
+    match = { class = "^kewl-sysmon$" },
+    float = true,
+    size  = "820 640",
+})
