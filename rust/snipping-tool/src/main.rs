@@ -2,7 +2,7 @@ mod capture;
 mod editor;
 mod overlay;
 
-use capture::{capture_monitor, focused_monitor, visible_windows};
+use capture::{capture_monitor, copy_image, focused_monitor, visible_windows};
 use editor::SnipEditor;
 use gdk_pixbuf::Pixbuf;
 use gtk::prelude::*;
@@ -129,6 +129,8 @@ fn quick_snip() {
     let Some(pixbuf) = result.borrow_mut().take() else {
         return;
     };
+    // Quick snips go straight to the clipboard, as well as the editor.
+    copy_image(&pixbuf);
     drop(lock);
     let app = Rc::new(SnipApp {
         editor: RefCell::new(None),

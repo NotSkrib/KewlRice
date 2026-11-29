@@ -55,7 +55,8 @@ hl.config({
             inactive_border = themeColors.border_inactive,
         },
 
-        resize_on_border = false,
+        resize_on_border = true,
+        extend_border_grab_area = 30,
 
         allow_tearing = false,
 
@@ -160,7 +161,7 @@ hl.config({
 })
 
 hl.gesture({
-    fingers = 3,
+    fingers = 4,
     direction = "horizontal",
     action = "workspace"
 })
@@ -179,7 +180,8 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V",         hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/clipboard/clipboard-menu"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind("SUPER_L", hl.dsp.exec_cmd(menu), { release = true })
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("sh -c '$HOME/.config/hypr/lock/lock.sh & sleep 0.7; systemctl suspend'"))
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(themeSwitch .. " --menu"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/lock/lock.sh"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/power-menu/power-menu"))
@@ -680,7 +682,7 @@ hl.window_rule({
 
 hl.window_rule({
     name  = "transparent-apps",
-    match = { class = "negative:^(kitty|org\\.kde\\.konsole|Minecraft.*|com\\.mojang\\.minecraft|mpv|snipping-tool|steam|steam_app_.*|steamwebhelper|crunchyroll|org\\.vinegarhq\\.Sober)$" },
+    match = { class = "negative:^(kitty|org\\.kde\\.konsole|Minecraft.*|com\\.mojang\\.minecraft|mpv|snipping-tool|steam|steam_app_.*|steamwebhelper|crunchyroll|org\\.vinegarhq\\.Sober|OneClient.*Minecraft.*)$" },
 
     opacity = string.format("%s %s %s", themeColors.opacity, themeColors.opacity, themeColors.opacity),
 })

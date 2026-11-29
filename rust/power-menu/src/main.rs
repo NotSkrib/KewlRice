@@ -45,11 +45,17 @@ struct Action {
     confirm: bool,
 }
 
-const ACTIONS: [Action; 4] = [
+const ACTIONS: [Action; 5] = [
     Action {
         key: "lock",
         label: "Lock",
         icon: "lock-closed",
+        confirm: false,
+    },
+    Action {
+        key: "sleep",
+        label: "Sleep",
+        icon: "weather-clear-night",
         confirm: false,
     },
     Action {
@@ -519,6 +525,12 @@ fn perform(choice: Option<&str>) {
     play(&format!("power-{choice}.mp3"));
     if choice == "lock" {
         detached(&mut Command::new(hypr_dir().join("lock/lock.sh")));
+        return;
+    }
+    if choice == "sleep" {
+        detached(&mut Command::new(hypr_dir().join("lock/lock.sh")));
+        thread::sleep(ACTION_DELAY);
+        detached(Command::new("systemctl").arg("suspend"));
         return;
     }
     thread::sleep(ACTION_DELAY);

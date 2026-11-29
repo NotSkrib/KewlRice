@@ -114,6 +114,20 @@ tooltip label {
 #custom-media-previous,
 #custom-media-play,
 #custom-media-next,
+#custom-snip {
+    min-width: 26px;
+    padding: 0 3px;
+    margin: 5px 2px;
+    border-radius: 999px;
+    color: alpha(@kewl_foreground, 0.85);
+    font-size: 14px;
+}
+
+#custom-snip:hover {
+    background-color: alpha(@kewl_accent, 0.25);
+    color: @kewl_foreground;
+}
+
 #custom-power {
     min-width: 26px;
     padding: 0 3px;
