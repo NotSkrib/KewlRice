@@ -376,3 +376,20 @@ tooltip label {
 /* rice-settings-state {"font_size": 13} */
 * { font-size: 13px; }
 /* <<< rice-settings <<< */
+
+/* Screenshot and power buttons: same circle as the other status buttons */
+#custom-snip,
+#custom-power {
+    min-width: 28px;
+    min-height: 28px;
+    margin: 5px 2px;
+    padding: 0 3px;
+    border-radius: 999px;
+    background-color: alpha(@kewl_surface, 0.75);
+    border: 1px solid alpha(@kewl_foreground, 0.08);
+}
+
+#custom-snip:hover,
+#custom-power:hover {
+    background-color: alpha(@kewl_accent, 0.25);
+}
