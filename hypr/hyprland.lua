@@ -21,7 +21,6 @@ end
 
 hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")
-    hl.exec_cmd("python3 " .. os.getenv("HOME") .. "/.config/hypr/system-monitor/kewl-rings.py")
     hl.exec_cmd(os.getenv("HOME") .. "/.config/waybar/visualizer")
     hl.exec_cmd("mako")
     hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/spotify-tray/spotify-tray")
