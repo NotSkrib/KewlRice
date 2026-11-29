@@ -1,9 +1,4 @@
-hl.monitor({
-    output   = "DP-1",
-    mode     = "1920x1080@180",
-    position = "auto",
-    scale    = 1,
-})
+dofile(os.getenv("HOME") .. "/.config/hypr/monitors.lua")
 
 local terminal    = "kitty"
 local fileManager = "dolphin"
