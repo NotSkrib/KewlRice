@@ -148,17 +148,20 @@
         "tooltip-format-disconnected": "Offline"
     },
     "cpu": {
+        "on-click": "~/.config/waybar/stats.sh cpu",
         "interval": 5,
         "format": "{usage}%",
         "tooltip": false
     },
     "custom/memory": {
+        "on-click": "~/.config/waybar/stats.sh memory",
         "exec": "~/.config/waybar/memory.sh",
         "return-type": "json",
         "interval": 3,
         "format": "{}"
     },
     "temperature": {
+        "on-click": "~/.config/waybar/stats.sh temp",
         "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
         "input-filename": "temp1_input",
         "interval": 5,
@@ -166,6 +169,7 @@
         "format": "{temperatureC}°"
     },
     "custom/device-battery": {
+        "on-click": "~/.config/waybar/stats.sh battery",
         "exec": "bash ~/.config/waybar/device-battery.sh",
         "return-type": "json",
         "interval": 60,
